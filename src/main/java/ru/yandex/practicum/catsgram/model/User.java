@@ -7,7 +7,7 @@ import java.time.Instant;
 @Data
 @EqualsAndHashCode(of = "email")
 public class User {
-    long id;
+    Long id;
     String username;
     private String email;
     String password;
