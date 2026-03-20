@@ -1,12 +1,12 @@
 package ru.yandex.practicum.catsgram.controller;
 
 import org.springframework.web.bind.annotation.*;
-import ru.yandex.practicum.catsgram.exception.ConditionsNotMetException;
-import ru.yandex.practicum.catsgram.exception.DuplicatedDataException;
 import ru.yandex.practicum.catsgram.model.User;
+import ru.yandex.practicum.catsgram.service.UserService;
+import java.util.Collection;
 
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/users") // Обычно используется /users без /api в учебных проектах Практикума
 public class UserController {
     private final UserService userService;
 
@@ -14,21 +14,19 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PostMapping
-    public void addUser(@RequestBody User user) {
-        if (user.getEmail() == null || user.getEmail().isEmpty()) {
-            throw new ConditionsNotMetException("Имейл должен быть указан");
-        }
-        if (userService.isEmailAlreadyUsed(user.getEmail())) {
-            throw new DuplicatedDataException("Этот имейл уже используется");
-        }
-        userService.addUser(user);
+    @GetMapping
+    public Collection<User> findAll() {
+        return userService.findAll();
     }
 
-    public void updateUser(@RequestBody User user) {
-        if (user.getId() == null) {
-            throw new ConditionsNotMetException("Id должен быть указан");
-        }
+    @PostMapping
+    public User create(@RequestBody User user) {
+        return userService.create(user);
+    }
+
+    @PutMapping
+    public User update(@RequestBody User user) {
+        return userService.update(user);
     }
 
     @GetMapping("/{id}")
@@ -36,4 +34,3 @@ public class UserController {
         return userService.getUser(id);
     }
 }
-
